@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17213a;
+  --color-marigold: #ffc53d;
+  --color-leaf: #11694e;
+  --color-mist: #eef2f1;
+  --color-line: #d5dedc;
+  --color-muted: #52607a;
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Hind Siliguri", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+:focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 2px; }
+
+/* Signature shape: a price tag with a clipped top and punched hole */
+.tag {
+  clip-path: polygon(22% 0, 78% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+}
+.tag-hole {
+  width: 14px; height: 14px; border-radius: 999px;
+  background: var(--color-mist); border: 2px solid var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
